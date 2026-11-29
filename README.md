@@ -32,8 +32,8 @@ exifRenamer is a native macOS app for renaming and organising photo files based 
 
 | Requirement | Version |
 |---|---|
-| macOS | 14 Sonoma or later |
-| Architecture | Apple Silicon only |
+| macOS | **14 Sonoma or later** (macOS 13 and older are not supported) |
+| Architecture | Universal (Apple Silicon and Intel) |
 | Xcode | 26 or later |
 | Swift | 6 (language mode) |
 
@@ -53,9 +53,21 @@ In Xcode, set the **Scheme** to `exifRenamer`, select your Mac as the target, an
 
 > An Apple Developer account is not required for local builds (an unsigned build is sufficient for your own Mac).
 
+#### Universal build (Apple Silicon + Intel)
+
+Release builds are universal and run on Apple Silicon and Intel Macs (macOS 14 or later). From the command line:
+
+```bash
+xcodebuild -project exifRenamer.xcodeproj -scheme exifRenamer -configuration Release \
+  -destination "generic/platform=macOS" -derivedDataPath build \
+  ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO build
+```
+
+The app is then located at `build/Build/Products/Release/exifRenamer.app`.
+
 ### Prebuilt DMG
 
-A ready-to-run build is available on the [Releases](https://github.com/dirkclemens/exifRenamer/releases/latest) page as `exifRenamer.dmg` (ad-hoc signed, Apple Silicon only). Since it isn't notarized by Apple, macOS blocks it on first launch. Remove the quarantine flag before opening:
+A ready-to-run build is available on the [Releases](https://github.com/dirkclemens/exifRenamer/releases/latest) page as `exifRenamer.dmg` (ad-hoc signed, universal: Apple Silicon and Intel, requires macOS 14 Sonoma or later). Since it isn't notarized by Apple, macOS blocks it on first launch. Remove the quarantine flag before opening:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/exifRenamer.app
