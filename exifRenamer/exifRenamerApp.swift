@@ -3,6 +3,7 @@
 //  exifRenamer
 //
 
+import AboutKit
 import SwiftUI
 
 @main
@@ -17,6 +18,9 @@ struct exifRenamerApp: App {
         WindowGroup {
             ContentView()
                 .environment(vm)
+        }
+        .commands {
+            AboutCommands(configuration: .app)
         }
         Settings {
             SettingsView()

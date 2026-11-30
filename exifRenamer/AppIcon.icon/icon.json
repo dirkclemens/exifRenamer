@@ -1,34 +1,64 @@
 {
-  "fill" : {
-    "solid" : "display-p3:1.00000,1.00000,1.00000,1.00000"
+  "fill": {
+    "linear-gradient": [
+      "srgb:0.73333,0.63922,1.00000,1.00000",
+      "srgb:0.32157,0.14902,0.72157,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.3,
+        "y": 0
+      },
+      "stop": {
+        "x": 0.7,
+        "y": 1
+      }
+    }
   },
-  "groups" : [
+  "groups": [
     {
-      "blur-material" : null,
-      "hidden" : false,
-      "layers" : [
+      "layers": [
         {
-          "glass" : false,
-          "hidden" : false,
-          "image-name" : "appicon.svg",
-          "name" : "appicon"
+          "glass": true,
+          "image-name": "accent.svg",
+          "name": "accent"
         }
       ],
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
+      "name": "Accent",
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
       },
-      "specular" : true,
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.5
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": true,
+          "image-name": "glyph.svg",
+          "name": "glyph"
+        }
+      ],
+      "name": "Glyph",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.3
       }
     }
   ],
-  "supported-platforms" : {
-    "circles" : [
+  "supported-platforms": {
+    "circles": [
       "watchOS"
     ],
-    "squares" : "shared"
+    "squares": "shared"
   }
 }
