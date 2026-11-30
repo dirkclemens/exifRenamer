@@ -83,6 +83,7 @@
 				432013C02F9E217700B219C0 /* Sources */,
 				432013C12F9E217700B219C0 /* Frameworks */,
 				432013C22F9E217700B219C0 /* Resources */,
+				F2CFF9E5CDFB4606793F2509 /* Build counter */,
 			);
 			buildRules = (
 			);
@@ -183,6 +184,30 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F2CFF9E5CDFB4606793F2509 /* Build counter */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Build counter";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Build counter: +1 on every build. The count lives in .buildcounter (ignored by Git) and is\n# written into the built Info.plist as ADBuildCounter; AboutKit shows it as \"\u00b7 Build N\".\ncounter_file=\"${SRCROOT}/.buildcounter\"\nn=$(( $(cat \"$counter_file\" 2>/dev/null || echo 0) + 1 ))\necho \"$n\" > \"$counter_file\"\nplist=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\n/usr/libexec/PlistBuddy -c \"Delete :ADBuildCounter\" \"$plist\" 2>/dev/null || true\n/usr/libexec/PlistBuddy -c \"Add :ADBuildCounter integer $n\" \"$plist\"\necho \"Build counter: $n\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		432013C02F9E217700B219C0 /* Sources */ = {
@@ -372,6 +397,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 			};
 			name = Debug;
 		};
@@ -417,6 +443,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 			};
 			name = Release;
 		};
