@@ -1,5 +1,5 @@
 {
-  "originHash" : "89eafe41a1db2d92ef7b64b120806bca5751ff59b50e7c0ab446c4f7fbb92915",
+  "originHash" : "29ff718ccb459e3cc8bc81b1f33039067ac3df8cbf2360bf0422e615499d77e7",
   "pins" : [
     {
       "identity" : "aboutkit",
@@ -7,6 +7,15 @@
       "location" : "https://github.com/dirkclemens/AboutKit",
       "state" : {
         "revision" : "ac805889d86cf16720e75a6f76ae0152e907f957",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "updatekit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/dirkclemens/UpdateKit",
+      "state" : {
+        "revision" : "cc4233becdcfcb7120f1490714dcf8beb3a6d128",
         "version" : "1.0.0"
       }
     }

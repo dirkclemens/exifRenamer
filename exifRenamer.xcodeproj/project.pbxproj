@@ -166,7 +166,7 @@
 			);
 			packageReferences = (
 				F21A6D5B4C6A268EB793DAD4 /* XCRemoteSwiftPackageReference "AboutKit" */,
-				7E1A0C4D2B9F4E0100AA0003 /* XCLocalSwiftPackageReference "../UpdateKit" */,
+				7E1A0C4D2B9F4E0100AA0003 /* XCRemoteSwiftPackageReference "UpdateKit" */,
 			);
 		};
 /* End PBXProject section */
@@ -530,21 +530,23 @@
 		};
 		7E1A0C4D2B9F4E0100AA0002 /* UpdateKit */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = 7E1A0C4D2B9F4E0100AA0003 /* XCRemoteSwiftPackageReference "UpdateKit" */;
 			productName = UpdateKit;
 		};
 /* End XCSwiftPackageProductDependency section */
-
-/* Begin XCLocalSwiftPackageReference section */
-		7E1A0C4D2B9F4E0100AA0003 /* XCLocalSwiftPackageReference "../UpdateKit" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../UpdateKit;
-		};
-/* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
 		F21A6D5B4C6A268EB793DAD4 /* XCRemoteSwiftPackageReference "AboutKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/dirkclemens/AboutKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+		7E1A0C4D2B9F4E0100AA0003 /* XCRemoteSwiftPackageReference "UpdateKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dirkclemens/UpdateKit";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
