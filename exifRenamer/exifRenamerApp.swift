@@ -5,13 +5,14 @@
 
 import AboutKit
 import SwiftUI
+import UpdateKit
 
 @main
 struct exifRenamerApp: App {
     @State private var vm = AppViewModel()
 
     init() {
-        UpdateChecker.checkForUpdate()
+        Updater.shared.start(.app)
     }
 
     var body: some Scene {
@@ -21,6 +22,7 @@ struct exifRenamerApp: App {
         }
         .commands {
             AboutCommands(configuration: .app)
+            UpdateCommands()
         }
         Settings {
             SettingsView()

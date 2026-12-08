@@ -25,6 +25,7 @@ exifRenamer is a native macOS app for renaming and organising photo files based 
 - **Safe by design** – Never overwrites files of the running batch; overwritten files go to the Trash
 - **English & German** user interface
 - **macOS Sandbox-compliant** – Security-Scoped Bookmarks for safe file access; folder permissions are remembered
+- Tells you when a new version is available, with a link to the download
 
 ---
 
